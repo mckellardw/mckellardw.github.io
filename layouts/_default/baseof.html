@@ -10,7 +10,8 @@
   {{- partial "head.html" . -}}
   <!-- data-page drives the per-page styling hooks in custom.css -->
   <body data-page="{{- if .IsHome -}}home{{- else -}}{{- path.Base .RelPermalink -}}{{- end -}}">
-    <canvas class="paint-background" aria-hidden="true"></canvas>
+    <!-- The frame clips the canvas bleed so mobile browsers never see wider content and zoom out. -->
+    <div class="paint-frame" aria-hidden="true"><canvas class="paint-background"></canvas></div>
     {{- partial "header.html" . -}}
 
     <main class="site-main wrap prose prose-neutral dark:prose-invert">

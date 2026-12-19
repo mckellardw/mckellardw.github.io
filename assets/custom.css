@@ -46,9 +46,16 @@ body::before {
   pointer-events: none;
 }
 
-.paint-background {
+.paint-frame {
   position: fixed;
   z-index: -2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.paint-background {
+  position: absolute;
   inset: -32px;
   width: calc(100% + 64px);
   height: calc(100% + 64px);
