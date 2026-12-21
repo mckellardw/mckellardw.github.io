@@ -502,8 +502,8 @@ body[data-page='publications'] .site-main article > section > p > em:first-child
     display: grid;
     min-height: 0;
     flex: 1 1 auto;
-    align-items: center;
-    padding-block: 0.75rem;
+    align-items: start;
+    padding-block: 2rem 0.75rem;
     overflow: hidden;
   }
 
@@ -592,25 +592,21 @@ body[data-page='publications'] .site-main article > section > p > em:first-child
 
   .site-footer {
     flex: 0 0 auto;
-    padding-block: 0.35rem 0.6rem;
+    padding-block: 0.35rem 2.25rem;
   }
 
+  /* Two centered rows: the max width fits four icons, so seven wrap 4 + 3. */
   .social-row {
-    display: flex;
-    width: 100%;
-    max-width: 100%;
-    flex-wrap: nowrap;
-    gap: 0.2rem;
-    margin-bottom: 0.25rem;
+    --icon: 3.5rem;
+    --gap: 0.6rem;
+    max-width: calc(4 * var(--icon) + 3 * var(--gap));
+    gap: var(--gap);
+    margin-bottom: 0.5rem;
   }
 
-  /* Icons shrink to share the single row on narrow phones, capped at 2.75rem. */
   .social-icon {
-    flex: 0 1 2.75rem;
-    min-width: 0;
-    width: auto;
-    height: auto;
-    aspect-ratio: 1;
+    width: var(--icon);
+    height: var(--icon);
   }
 
   .social-icon svg {
@@ -668,6 +664,18 @@ body[data-page='publications'] .site-main article > section > p > em:first-child
 
   .site-copy {
     display: none;
+  }
+
+  .site-main {
+    padding-top: 1rem;
+  }
+
+  .social-row {
+    --icon: 3rem;
+  }
+
+  .site-footer {
+    padding-bottom: 1rem;
   }
 }
 
